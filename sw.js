@@ -1,5 +1,5 @@
 //  せきや Service Worker（同一オリジンの GET をキャッシュ優先で応答）
-const CACHE_NAME = "sekiya-v2";
+const CACHE_NAME = "sekiya-v3";
 const CORE = [
   "./",
   "./index.html",
@@ -8,22 +8,28 @@ const CORE = [
   "./js/seat-core.js",
   "./manifest.webmanifest",
   "./icons/icon-192.png",
-  "./icons/icon-512.png"
+  "./icons/icon-512.png",
 ];
 
 //  インストール時に中核ファイルをキャッシュする
 self.addEventListener("install", (event) => {
   event.waitUntil(
-    caches.open(CACHE_NAME).then((cache) => cache.addAll(CORE)).then(() => self.skipWaiting())
+    caches
+      .open(CACHE_NAME)
+      .then((cache) => cache.addAll(CORE))
+      .then(() => self.skipWaiting()),
   );
 });
 
 //  古いキャッシュを削除して有効化する
 self.addEventListener("activate", (event) => {
   event.waitUntil(
-    caches.keys().then((keys) =>
-      Promise.all(keys.filter((k) => k !== CACHE_NAME).map((k) => caches.delete(k)))
-    ).then(() => self.clients.claim())
+    caches
+      .keys()
+      .then((keys) =>
+        Promise.all(keys.filter((k) => k !== CACHE_NAME).map((k) => caches.delete(k))),
+      )
+      .then(() => self.clients.claim()),
   );
 });
 
@@ -39,6 +45,6 @@ self.addEventListener("fetch", (event) => {
         caches.open(CACHE_NAME).then((cache) => cache.put(req, copy));
         return res;
       });
-    })
+    }),
   );
 });

@@ -2,6 +2,14 @@
 
 更新履歴はこのファイルに記録します。
 
+## v2.0.1（2026-12-09）
+
+### 変更
+
+- コード整形とディレクトリ構造の見直し。整形設定（`.editorconfig` / `.prettierrc.json`、インデント2・LF・末尾改行あり）を新規追加し、Web コード全体（HTML / CSS / JS / JSON）を Prettier 3 で一貫整形した。整形による文字列・ロジック・表示テキストの変化がないことを旧版との比較と全テストで確認した。
+- ディレクトリ構造は sabasute と同じルート配置型（index.html / style.css / app.js / sw.js / manifest.webmanifest / icons / tests）に既に揃っているため、公開 URL と資産パスは変更しなかった。参照のない追跡対象ファイルは無かったため除去も行っていない。
+- Service Worker のキャッシュ名を sekiya-v3 に変更した。
+
 ## v2.0.0（2026-12-09）
 
 ### 変更

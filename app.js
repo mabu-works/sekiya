@@ -38,18 +38,27 @@ const copyMsg = $("copyMsg");
 // ==========================================
 function saveData() {
   try {
-    localStorage.setItem(DATA_KEY, Core.serializeData({
-      names: namesArea.value,
-      rows: rowsInput.value,
-      cols: colsInput.value,
-      front: selectedFront()
-    }));
-  } catch (e) { /* 保存できなくても通常の操作は続行できる */ }
+    localStorage.setItem(
+      DATA_KEY,
+      Core.serializeData({
+        names: namesArea.value,
+        rows: rowsInput.value,
+        cols: colsInput.value,
+        front: selectedFront(),
+      }),
+    );
+  } catch (e) {
+    /* 保存できなくても通常の操作は続行できる */
+  }
 }
 
 function restoreData() {
   let raw = null;
-  try { raw = localStorage.getItem(DATA_KEY); } catch (e) { raw = null; }
+  try {
+    raw = localStorage.getItem(DATA_KEY);
+  } catch (e) {
+    raw = null;
+  }
   const data = Core.parseSavedData(raw);
   if (!data) return;
   if (data.names !== null) namesArea.value = data.names;
@@ -63,7 +72,11 @@ function restoreData() {
 }
 
 function clearData() {
-  try { localStorage.removeItem(DATA_KEY); } catch (e) { /* 削除できなくてもクリア自体は有効 */ }
+  try {
+    localStorage.removeItem(DATA_KEY);
+  } catch (e) {
+    /* 削除できなくてもクリア自体は有効 */
+  }
 }
 
 // ==========================================
@@ -106,7 +119,7 @@ function gridSize() {
   const cols = Number.parseInt(colsInput.value, 10);
   return {
     rows: Number.isFinite(rows) ? rows : NaN,
-    cols: Number.isFinite(cols) ? cols : NaN
+    cols: Number.isFinite(cols) ? cols : NaN,
   };
 }
 
@@ -122,14 +135,25 @@ function updateSeatCount() {
   seatCountEl.textContent = String(total);
   const names = currentNames().length;
   if (names > total) {
-    gridMsg.textContent = "名前（" + names + "人）が座席数（" + total + "席）を超えています。「人数に合わせて座席を広げる」を押すか、縦・横を増やしてください。";
+    gridMsg.textContent =
+      "名前（" +
+      names +
+      "人）が座席数（" +
+      total +
+      "席）を超えています。「人数に合わせて座席を広げる」を押すか、縦・横を増やしてください。";
   } else {
     gridMsg.textContent = "";
   }
 }
 
-rowsInput.addEventListener("input", () => { updateSeatCount(); saveData(); });
-colsInput.addEventListener("input", () => { updateSeatCount(); saveData(); });
+rowsInput.addEventListener("input", () => {
+  updateSeatCount();
+  saveData();
+});
+colsInput.addEventListener("input", () => {
+  updateSeatCount();
+  saveData();
+});
 
 //  人数に合わせて座席を広げる（計算は Core.expandGrid）
 $("expandBtn").addEventListener("click", () => {
@@ -144,7 +168,14 @@ $("expandBtn").addEventListener("click", () => {
   colsInput.value = String(result.cols);
   updateSeatCount();
   saveData();
-  gridMsg.textContent = "座席を縦" + result.rows + " × 横" + result.cols + "（" + result.rows * result.cols + "席）に広げました。";
+  gridMsg.textContent =
+    "座席を縦" +
+    result.rows +
+    " × 横" +
+    result.cols +
+    "（" +
+    result.rows * result.cols +
+    "席）に広げました。";
 });
 
 function selectedFront() {
@@ -177,14 +208,24 @@ function shuffleSeats() {
     return;
   }
   if (names.length > total) {
-    shuffleMsg.textContent = "名前（" + names.length + "人）が座席数（" + total + "席＝縦" + rows + " × 横" + cols + "）を超えています。縦・横を増やすか、「人数に合わせて座席を広げる」を押してください。";
+    shuffleMsg.textContent =
+      "名前（" +
+      names.length +
+      "人）が座席数（" +
+      total +
+      "席＝縦" +
+      rows +
+      " × 横" +
+      cols +
+      "）を超えています。縦・横を増やすか、「人数に合わせて座席を広げる」を押してください。";
     return;
   }
 
   lastSeats = Core.buildSeats(names, rows, cols);
   lastRows = rows;
   lastCols = cols;
-  shuffleMsg.textContent = names.length + "人を" + total + "席に配置しました（空席" + (total - names.length) + "席）。";
+  shuffleMsg.textContent =
+    names.length + "人を" + total + "席に配置しました（空席" + (total - names.length) + "席）。";
   copyMsg.textContent = "";
   renderSeats(lastSeats);
   updateButtons();
@@ -281,7 +322,11 @@ updateButtons();
   }
   var current = root.getAttribute("data-theme");
   if (current !== "light" && current !== "dark") {
-    try { current = localStorage.getItem(Core.THEME_KEY); } catch (e) { current = null; }
+    try {
+      current = localStorage.getItem(Core.THEME_KEY);
+    } catch (e) {
+      current = null;
+    }
   }
   apply(current === "light" ? "light" : "dark");
   var btn = document.getElementById("themeToggle");
@@ -289,7 +334,11 @@ updateButtons();
     btn.addEventListener("click", function () {
       var next = root.getAttribute("data-theme") === "light" ? "dark" : "light";
       apply(next);
-      try { localStorage.setItem(Core.THEME_KEY, next); } catch (e) { /* 保存できなくても切り替え自体は有効 */ }
+      try {
+        localStorage.setItem(Core.THEME_KEY, next);
+      } catch (e) {
+        /* 保存できなくても切り替え自体は有効 */
+      }
     });
   }
 })();
