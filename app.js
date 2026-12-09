@@ -1,7 +1,7 @@
 "use strict";
 
 // ==========================================
-//  せきや 画面側ロジック
+// 💺 せきや 画面側ロジック
 // 純粋な計算（検証・パース・シャッフル・結果テキスト・保存形式）は
 // js/seat-core.js（window.SekiyaCore）に寄せ、ここは DOM の配線に専念する。
 // ==========================================
@@ -9,14 +9,14 @@ const Core = window.SekiyaCore;
 const DATA_KEY = Core.DATA_KEY;
 
 // ==========================================
-//  状態
+// 📊 状態
 // ==========================================
 let lastSeats = null; // 直近の結果（名前または null の配列、行優先）
 let lastRows = 0; // 直近の結果を作ったときの縦
 let lastCols = 0; // 直近の結果を作ったときの横
 
 // ==========================================
-//  DOM
+// 🧩 DOM
 // ==========================================
 const $ = (id) => document.getElementById(id);
 const rowsInput = $("rowsInput");
@@ -34,7 +34,7 @@ const shuffleMsg = $("shuffleMsg");
 const copyMsg = $("copyMsg");
 
 // ==========================================
-//  自動保存（名前リストと主要設定を localStorage に保存し、再訪時に復元）
+// 💾 自動保存（名前リストと主要設定を localStorage に保存し、再訪時に復元）
 // ==========================================
 function saveData() {
   try {
@@ -48,7 +48,7 @@ function saveData() {
       }),
     );
   } catch (e) {
-    /* 保存できなくても通常の操作は続行できる */
+    /* 💾 保存できなくても通常の操作は続行できる */
   }
 }
 
@@ -75,12 +75,12 @@ function clearData() {
   try {
     localStorage.removeItem(DATA_KEY);
   } catch (e) {
-    /* 削除できなくてもクリア自体は有効 */
+    /* 🧹 削除できなくてもクリア自体は有効 */
   }
 }
 
 // ==========================================
-//  名前リスト
+// 📝 名前リスト
 // ==========================================
 function currentNames() {
   return Core.parseNames(namesArea.value);
@@ -112,7 +112,7 @@ $("sampleBtn").addEventListener("click", () => {
 });
 
 // ==========================================
-//  座席グリッド
+// 💺 座席グリッド
 // ==========================================
 function gridSize() {
   const rows = Number.parseInt(rowsInput.value, 10);
@@ -155,7 +155,7 @@ colsInput.addEventListener("input", () => {
   saveData();
 });
 
-//  人数に合わせて座席を広げる（計算は Core.expandGrid）
+// 🔢 人数に合わせて座席を広げる（計算は Core.expandGrid）
 $("expandBtn").addEventListener("click", () => {
   const names = currentNames().length;
   const { rows, cols } = gridSize();
@@ -191,7 +191,7 @@ document.querySelectorAll('input[name="front"]').forEach((radio) => {
 });
 
 // ==========================================
-//  シャッフル
+// 🔀 シャッフル
 // ==========================================
 function shuffleSeats() {
   const { rows, cols } = gridSize();
@@ -232,7 +232,7 @@ function shuffleSeats() {
 }
 
 function renderSeats(seats) {
-  //  表示は結果を作ったときのグリッド寸法を使う（あとから設定を変えても崩れない）
+  // 🔢 表示は結果を作ったときのグリッド寸法を使う（あとから設定を変えても崩れない）
   const rows = lastRows;
   const cols = lastCols;
   const front = selectedFront();
@@ -280,7 +280,7 @@ shuffleBtn.addEventListener("click", shuffleSeats);
 reshuffleBtn.addEventListener("click", shuffleSeats);
 
 // ==========================================
-//  結果コピー（座席表の並びを保ったテキスト）
+// 💺 結果コピー（座席表の並びを保ったテキスト）
 // ==========================================
 copyResultBtn.addEventListener("click", async () => {
   if (lastSeats === null) return;
@@ -294,7 +294,7 @@ copyResultBtn.addEventListener("click", async () => {
 });
 
 // ==========================================
-//  印刷（座席表だけを印刷する。レイアウトは style.css の @media print）
+// 🖨️ 印刷（座席表だけを印刷する。レイアウトは style.css の @media print）
 // ==========================================
 if (printBtn) {
   printBtn.addEventListener("click", () => {
@@ -304,7 +304,7 @@ if (printBtn) {
 }
 
 // ==========================================
-//  初期化
+// 🚀 初期化
 // ==========================================
 restoreData();
 updateNameCount();
@@ -312,7 +312,7 @@ updateSeatCount();
 updateButtons();
 
 // ==========================================
-//  テーマ（ダーク既定＋ライト切り替え）
+// 🌙 テーマ（ダーク既定＋ライト切り替え）
 // ==========================================
 (function initTheme() {
   var root = document.documentElement;
@@ -337,7 +337,7 @@ updateButtons();
       try {
         localStorage.setItem(Core.THEME_KEY, next);
       } catch (e) {
-        /* 保存できなくても切り替え自体は有効 */
+        /* 💾 保存できなくても切り替え自体は有効 */
       }
     });
   }
